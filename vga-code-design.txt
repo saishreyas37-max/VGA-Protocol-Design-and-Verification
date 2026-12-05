@@ -1,0 +1,57 @@
+module vga_controller(
+    input clk,
+    output reg [9:0] h_count=0,
+    output reg [9:0] v_count=0,
+    output reg h_sync,
+    output reg v_sync,
+    output wire video_on
+);
+
+parameter H_VISIBLE_AREA=640;
+parameter H_FRONT_PORCH=16;
+parameter H_SYNC_PULSE=96;
+parameter H_BACK_PORCH=48;
+parameter H_TOTAL=H_VISIBLE_AREA+H_FRONT_PORCH+H_SYNC_PULSE+H_BACK_PORCH;
+
+parameter V_VISIBLE_AREA=480;
+parameter V_FRONT_PORCH=10;
+parameter V_SYNC_PULSE=2;
+parameter V_BACK_PORCH=33;
+parameter V_TOTAL=V_VISIBLE_AREA+V_FRONT_PORCH+V_SYNC_PULSE+V_BACK_PORCH;
+
+// horizontal counter
+h_count <= h_count+1;
+end
+
+// vertical counter
+always@(posedge clk) begin
+    if(h_count==H_TOTAL-1) begin
+        if(v_count==V_TOTAL-1)
+            v_count<=0;
+        else
+            v_count<=v_count+1;
+    end
+end
+
+// horizontal sync
+always@(posedge clk) begin
+    if(h_count>=(H_VISIBLE_AREA+H_FRONT_PORCH) &&
+       h_count<(H_VISIBLE_AREA+H_FRONT_PORCH+H_SYNC_PULSE))
+        h_sync<=0;
+    else
+        h_sync<=1;
+
+    // vertical sync
+    if(v_count>=(V_VISIBLE_AREA+V_FRONT_PORCH) &&
+    if(v_count>=(V_VISIBLE_AREA+V_FRONT_PORCH) &&
+   v_count<(V_VISIBLE_AREA+V_FRONT_PORCH+V_SYNC_PULSE))
+    v_sync<=0;
+else
+    v_sync<=1;
+end
+
+// video on
+assign video_on=(h_count<H_VISIBLE_AREA) &&
+                (v_count<V_VISIBLE_AREA);
+
+endmodule
