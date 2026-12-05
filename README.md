@@ -1,2 +1,34 @@
-# VGA-Protocol-Design-and-Verification
-Design and simulation-based verification of VGA protocol using Verilog HDL and Xilinx Vivado
+# Design and Verification of VGA Protocol
+
+## Project Overview
+This mini project focuses on the design and simulation-based verification of the VGA (Video Graphics Array) protocol using Verilog HDL.
+
+## Project Objectives
+- Understand VGA protocol and timing concepts.
+- Design horizontal and vertical counters.
+- Generate HSYNC and VSYNC signals.
+- Understand active video display timing.
+- Verify the design through simulation.
+
+## Design Modules
+- VGA Controller
+- VGA Top Module
+- VGA Testbench
+
+## Tools Used
+- Verilog HDL
+- Xilinx Vivado (as documented in the project report)
+
+## Verification
+The design was studied and verified through simulation. The project report documents the design and code screenshots along with simulation-related explanations.
+
+## Project Limitations
+The project covers RTL design and simulation-based verification. FPGA hardware implementation and physical VGA monitor interfacing were not completed.
+
+## Future Scope
+- FPGA hardware implementation.
+- VGA monitor interfacing.
+- Displaying custom images and patterns.
+
+## Documentation
+The project report PDF is included in this repository for reference.
