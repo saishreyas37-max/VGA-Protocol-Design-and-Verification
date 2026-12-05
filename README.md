@@ -3,6 +3,10 @@
 ## Project Overview
 This mini project focuses on the design and simulation-based verification of the VGA (Video Graphics Array) protocol using Verilog HDL.
 
+## System Architecture
+
+![VGA Block Diagram](vga-block-diagram.png)
+
 ## Project Objectives
 - Understand VGA protocol and timing concepts.
 - Design horizontal and vertical counters.
